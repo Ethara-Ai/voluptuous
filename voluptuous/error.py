@@ -36,15 +36,15 @@ class Invalid(Error):
 
     @property
     def msg(self) -> str:
-        return self.args[0]
+        pass
 
     @property
     def path(self) -> typing.List[typing.Hashable]:
-        return self._path
+        pass
 
     @property
     def error_message(self) -> str:
-        return self._error_message
+        pass
 
     def __str__(self) -> str:
         path = ' @ data[%s]' % ']['.join(map(repr, self.path)) if self.path else ''
@@ -54,7 +54,7 @@ class Invalid(Error):
         return output + path
 
     def prepend(self, path: typing.List[typing.Hashable]) -> None:
-        self._path = path + self.path
+        pass
 
 
 class MultipleInvalid(Invalid):
@@ -66,25 +66,24 @@ class MultipleInvalid(Invalid):
 
     @property
     def msg(self) -> str:
-        return self.errors[0].msg
+        pass
 
     @property
     def path(self) -> typing.List[typing.Hashable]:
-        return self.errors[0].path
+        pass
 
     @property
     def error_message(self) -> str:
-        return self.errors[0].error_message
+        pass
 
     def add(self, error: Invalid) -> None:
-        self.errors.append(error)
+        pass
 
     def __str__(self) -> str:
         return str(self.errors[0])
 
     def prepend(self, path: typing.List[typing.Hashable]) -> None:
-        for error in self.errors:
-            error.prepend(path)
+        pass
 
 
 class RequiredFieldInvalid(Invalid):

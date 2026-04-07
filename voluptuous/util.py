@@ -19,7 +19,7 @@ def Lower(v: str) -> str:
     >>> s('HI')
     'hi'
     """
-    return str(v).lower()
+    pass
 
 
 def Upper(v: str) -> str:
@@ -29,7 +29,7 @@ def Upper(v: str) -> str:
     >>> s('hi')
     'HI'
     """
-    return str(v).upper()
+    pass
 
 
 def Capitalize(v: str) -> str:
@@ -39,7 +39,7 @@ def Capitalize(v: str) -> str:
     >>> s('hello world')
     'Hello world'
     """
-    return str(v).capitalize()
+    pass
 
 
 def Title(v: str) -> str:
@@ -49,7 +49,7 @@ def Title(v: str) -> str:
     >>> s('hello world')
     'Hello World'
     """
-    return str(v).title()
+    pass
 
 
 def Strip(v: str) -> str:
@@ -59,7 +59,7 @@ def Strip(v: str) -> str:
     >>> s('  hello world  ')
     'hello world'
     """
-    return str(v).strip()
+    pass
 
 
 class DefaultTo(object):

@@ -106,15 +106,7 @@ def truth(f: typing.Callable) -> typing.Callable:
     >>> with raises(MultipleInvalid, 'not a valid value'):
     ...   validate('/notavaliddir')
     """
-
-    @wraps(f)
-    def check(v):
-        t = f(v)
-        if not t:
-            raise ValueError
-        return v
-
-    return check
+    pass
 
 
 class Coerce(object):
@@ -184,7 +176,7 @@ def IsTrue(v):
     ... except MultipleInvalid as e:
     ...   assert isinstance(e.errors[0], TrueInvalid)
     """
-    return v
+    pass
 
 
 @message('value was not false', cls=FalseInvalid)
@@ -204,9 +196,7 @@ def IsFalse(v):
     ... except MultipleInvalid as e:
     ...   assert isinstance(e.errors[0], FalseInvalid)
     """
-    if v:
-        raise ValueError
-    return v
+    pass
 
 
 @message('expected boolean', cls=BooleanInvalid)
@@ -230,14 +220,7 @@ def Boolean(v):
     ... except MultipleInvalid as e:
     ...   assert isinstance(e.errors[0], BooleanInvalid)
     """
-    if isinstance(v, basestring):
-        v = v.lower()
-        if v in ('1', 'true', 'yes', 'on', 'enable'):
-            return True
-        if v in ('0', 'false', 'no', 'off', 'disable'):
-            return False
-        raise ValueError
-    return bool(v)
+    pass
 
 
 class _WithSubValidators(object):
@@ -267,13 +250,7 @@ class _WithSubValidators(object):
         return self._run
 
     def _run(self, path: typing.List[typing.Hashable], value):
-        if self.discriminant is not None:
-            self._compiled = [
-                self.schema._compile(v)
-                for v in self.discriminant(value, self.validators)
-            ]
-
-        return self._exec(self._compiled, value, path)
+        pass
 
     def __call__(self, v):
         return self._exec((Schema(val) for val in self.validators), v)
@@ -320,20 +297,7 @@ class Any(_WithSubValidators):
     """
 
     def _exec(self, funcs, v, path=None):
-        error = None
-        for func in funcs:
-            try:
-                if path is None:
-                    return func(v)
-                else:
-                    return func(path, v)
-            except Invalid as e:
-                if error is None or len(e.path) > len(error.path):
-                    error = e
-        else:
-            if error:
-                raise error if self.msg is None else AnyInvalid(self.msg, path=path)
-            raise AnyInvalid(self.msg or 'no valid value found', path=path)
+        pass
 
 
 # Convenience alias
@@ -362,20 +326,7 @@ class Union(_WithSubValidators):
     """
 
     def _exec(self, funcs, v, path=None):
-        error = None
-        for func in funcs:
-            try:
-                if path is None:
-                    return func(v)
-                else:
-                    return func(path, v)
-            except Invalid as e:
-                if error is None or len(e.path) > len(error.path):
-                    error = e
-        else:
-            if error:
-                raise error if self.msg is None else AnyInvalid(self.msg, path=path)
-            raise AnyInvalid(self.msg or 'no valid value found', path=path)
+        pass
 
 
 # Convenience alias
@@ -396,15 +347,7 @@ class All(_WithSubValidators):
     """
 
     def _exec(self, funcs, v, path=None):
-        try:
-            for func in funcs:
-                if path is None:
-                    v = func(v)
-                else:
-                    v = func(path, v)
-        except Invalid as e:
-            raise e if self.msg is None else AllInvalid(self.msg, path=path)
-        return v
+        pass
 
 
 # Convenience alias
@@ -487,10 +430,7 @@ class Replace(object):
 
 
 def _url_validation(v: str) -> urlparse.ParseResult:
-    parsed = urlparse.urlparse(v)
-    if not parsed.scheme or not parsed.netloc:
-        raise UrlInvalid("must have a URL scheme and host")
-    return parsed
+    pass
 
 
 @message('expected an email address', cls=EmailInvalid)
@@ -507,16 +447,7 @@ def Email(v):
     >>> s('t@x.com')
     't@x.com'
     """
-    try:
-        if not v or "@" not in v:
-            raise EmailInvalid("Invalid email address")
-        user_part, domain_part = v.rsplit('@', 1)
-
-        if not (USER_REGEX.match(user_part) and DOMAIN_REGEX.match(domain_part)):
-            raise EmailInvalid("Invalid email address")
-        return v
-    except:  # noqa: E722
-        raise ValueError
+    pass
 
 
 @message('expected a fully qualified domain name URL', cls=UrlInvalid)
@@ -529,13 +460,7 @@ def FqdnUrl(v):
     >>> s('http://w3.org')
     'http://w3.org'
     """
-    try:
-        parsed_url = _url_validation(v)
-        if "." not in parsed_url.netloc:
-            raise UrlInvalid("must have a domain name in URL")
-        return v
-    except:  # noqa: E722
-        raise ValueError
+    pass
 
 
 @message('expected a URL', cls=UrlInvalid)
@@ -548,11 +473,7 @@ def Url(v):
     >>> s('http://w3.org')
     'http://w3.org'
     """
-    try:
-        _url_validation(v)
-        return v
-    except:  # noqa: E722
-        raise ValueError
+    pass
 
 
 @message('Not a file', cls=FileInvalid)
@@ -567,14 +488,7 @@ def IsFile(v):
     >>> with raises(FileInvalid, 'Not a file'):
     ...   IsFile()(None)
     """
-    try:
-        if v:
-            v = str(v)
-            return os.path.isfile(v)
-        else:
-            raise FileInvalid('Not a file')
-    except TypeError:
-        raise FileInvalid('Not a file')
+    pass
 
 
 @message('Not a directory', cls=DirInvalid)
@@ -587,14 +501,7 @@ def IsDir(v):
     >>> with raises(DirInvalid, 'Not a directory'):
     ...   IsDir()(None)
     """
-    try:
-        if v:
-            v = str(v)
-            return os.path.isdir(v)
-        else:
-            raise DirInvalid("Not a directory")
-    except TypeError:
-        raise DirInvalid("Not a directory")
+    pass
 
 
 @message('path does not exist', cls=PathInvalid)
@@ -609,14 +516,7 @@ def PathExists(v):
     >>> with raises(PathInvalid, 'Not a Path'):
     ...   PathExists()(None)
     """
-    try:
-        if v:
-            v = str(v)
-            return os.path.exists(v)
-        else:
-            raise PathInvalid("Not a Path")
-    except TypeError:
-        raise PathInvalid("Not a Path")
+    pass
 
 
 def Maybe(validator: Schemable, msg: typing.Optional[str] = None):
@@ -632,7 +532,7 @@ def Maybe(validator: Schemable, msg: typing.Optional[str] = None):
     ...  s("string")
 
     """
-    return Any(None, validator, msg=msg)
+    pass
 
 
 class Range(object):
@@ -1184,18 +1084,7 @@ class Number(object):
         :param number:
         :return: tuple(precision, scale, decimal_number)
         """
-        try:
-            decimal_num = Decimal(number)
-        except InvalidOperation:
-            raise Invalid(self.msg or 'Value must be a number enclosed with string')
-
-        exp = decimal_num.as_tuple().exponent
-        if isinstance(exp, int):
-            return (len(decimal_num.as_tuple().digits), -exp, decimal_num)
-        else:
-            # TODO: handle infinity and NaN
-            # raise Invalid(self.msg or 'Value has no precision')
-            raise TypeError("infinity and NaN have no precision")
+        pass
 
 
 class SomeOf(_WithSubValidators):
@@ -1238,28 +1127,7 @@ class SomeOf(_WithSubValidators):
         super(SomeOf, self).__init__(*validators, **kwargs)
 
     def _exec(self, funcs, v, path=None):
-        errors = []
-        funcs = list(funcs)
-        for func in funcs:
-            try:
-                if path is None:
-                    v = func(v)
-                else:
-                    v = func(path, v)
-            except Invalid as e:
-                errors.append(e)
-
-        passed_count = len(funcs) - len(errors)
-        if self.min_valid <= passed_count <= self.max_valid:
-            return v
-
-        msg = self.msg
-        if not msg:
-            msg = ', '.join(map(str, errors))
-
-        if passed_count > self.max_valid:
-            raise TooManyValid(msg)
-        raise NotEnoughValid(msg)
+        pass
 
     def __repr__(self):
         return 'SomeOf(min_valid=%s, validators=[%s], max_valid=%s, msg=%r)' % (
